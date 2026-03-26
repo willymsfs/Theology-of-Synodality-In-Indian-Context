@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synodality Teaching App</title>
+<style>
+body { margin:0; font-family:Arial; display:flex; }
+.sidebar { width:250px; background:#2c3e50; color:white; height:100vh; padding:20px; position:fixed; overflow:auto; }
+.sidebar a { color:white; display:block; margin:10px 0; text-decoration:none; }
+.content { margin-left:270px; padding:20px; width:100%; }
+.section { margin-bottom:30px; }
+.collapsible { cursor:pointer; padding:10px; background:#ddd; border:none; width:100%; text-align:left; }
+.content-box { display:none; padding:10px; background:#f9f9f9; }
+.highlight { background:#fff3cd; padding:10px; border-left:5px solid #ffc107; }
+.question { background:#e2e3ff; padding:10px; border-left:5px solid #6f42c1; }
+.dark { background:#121212; color:white; }
+.search { width:100%; padding:8px; margin-bottom:10px; }
+</style>
+</head>
+<body>
+<div class="sidebar">
+<input class="search" placeholder="Search..." onkeyup="searchContent(this.value)">
+<a href="#m1">Module I</a>
+<a href="#m2">Module II</a>
+<a href="#m3">Module III</a>
+<a href="#m4">Module IV</a>
+<a href="#m5">Module V</a>
+<a href="#m6">Module VI</a>
+<button onclick="toggleDark()">Toggle Dark Mode</button>
+</div>
+<div class="content" id="mainContent">
+
+<div id="m1" class="section">
+<h2>Module I: Foundations</h2>
+<button class="collapsible">Biblical Roots</button>
+<div class="content-box">
+<p>Acts 15 (Jerusalem Council), Luke 24 (Emmaus)</p>
+<div class="highlight">Key Insight: Synodality = walking together guided by the Spirit.</div>
+<div class="question">How does your parish listen to all voices?</div>
+</div>
+</div>
+
+<div id="m3" class="section">
+<h2>Module III: Indian Context</h2>
+<button class="collapsible">Dalit Theology</button>
+<div class="content-box">
+<p>God stands with the oppressed.</p>
+<div class="highlight">Key Insight: Dalit experience is theological revelation.</div>
+<div class="question">Are Dalits included in decision-making?</div>
+</div>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll(".collapsible").forEach(btn => {
+btn.addEventListener("click", function() {
+this.nextElementSibling.style.display = this.nextElementSibling.style.display === "block" ? "none" : "block";
+});
+});
+
+function toggleDark(){ document.body.classList.toggle("dark"); }
+
+function searchContent(val){
+let sections = document.querySelectorAll('.section');
+sections.forEach(sec=>{
+sec.style.display = sec.innerText.toLowerCase().includes(val.toLowerCase()) ? 'block':'none';
+});
+}
+</script>
+
+</body>
+</html>
